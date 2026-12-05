@@ -1,6 +1,6 @@
 # PDF to Summary
 
-A workspace for turning PDFs into editable summaries, checking each result against the original document and exploring the library with a Gemini-powered in-app agent.
+A workspace for turning PDFs into editable summaries, checking each result against the original document and exploring the library with a Gemini-powered in-app agent. Reusable AI skills let users configure document workflows through the UI, with automatic selection by the model.
 
 ## Using the workspace
 
@@ -12,7 +12,7 @@ Select a document in the library to open its drawer. Switch between the summary,
 
 Open Ask AI from the floating bottom-right chat button, or select AI Triage in the sidebar for the expanded view. Resize the drawer or expand it across the central workspace; the chosen layout and sidebar preference are remembered locally. Replies stream over SSE as Gemini generates them, and an expandable activity panel shows model requests and tool execution, not private reasoning.
 
-Gemini selects from 11 tools implemented in Go:
+Gemini uses 11 document/workspace tools and a separate workflow-loading tool implemented in Go:
 
 | Tool | Purpose |
 | --- | --- |
@@ -27,12 +27,21 @@ Gemini selects from 11 tools implemented in Go:
 | `find_related_documents` | Assess thematic relationships between document excerpts using Gemini. |
 | `find_duplicate_documents` | Detect identical originals by SHA-256 and potential similar versions through text overlap. |
 | `get_processing_status` | Inspect recorded processing state, page counters, warnings and failures. |
+| `load_skill` | Load the current instructions of a relevant enabled workflow configured by the user. |
 
 For example, ask “Find documents about insurance uploaded this week”, “Summarise my recent work” or “Chart document uploads by day”. Description-based searches are translated into keywords; the search is lexical rather than embedding-based.
 
 Workspace chart statistics are computed by the backend. PDF chart values must reference previously read pages and pass quote and number checks against the extracted text. Charts include a data/source table and SVG download. Proposed summary changes use revision checks to avoid overwriting newer edits.
 
 This local workspace does not implement authentication or per-user access control.
+
+## Skills configured in the UI
+
+Open **Configuration → AI Skills** to create a reusable workflow. Give it a name, describe when it should be used and write the steps and expected output. Enable and save it; optional templates cover document comparison, invoice extraction and weekly review. Skills can be edited, disabled or deleted without changing repository files.
+
+During a normal chat, Gemini receives the names and descriptions of enabled skills. It automatically chooses relevant workflows and calls `load_skill` to retrieve their full instructions on demand, then carries out the task with existing tools. Users do not need to select a skill before every message. The activity panel records each loaded skill's name and revision, including in saved conversation history.
+
+Skills are instructions, not executable scripts or new permissions. Existing evidence checks and explicit approval for saving summary edits still apply. Redis persists the configuration; revision checks protect against stale edits. A request can load up to three distinct skills. Selection is model-driven, and disabling a skill prevents future loads but cannot revoke instructions already loaded by an active request.
 
 ## Conversations and history
 
@@ -50,7 +59,7 @@ Document tools inspect bounded page and candidate windows and report their limit
 
 - A Go API receives uploads. A separate Go worker picks up jobs from Redis Streams and records progress page by page.
 - Redis Pub/Sub and WebSocket events tell the browser when a document changes. The workspace displays completed, partial and failed outcomes.
-- The agent follows hexagonal architecture: model and workspace ports isolate the Go core from Gemini, Redis and HTTP adapters.
+- The agent follows hexagonal architecture: model, workspace and read-only skill-catalog ports isolate the Go core from Gemini, Redis and HTTP adapters. Skill configuration uses a separate write port that is not exposed to the model.
 - Gemini function calling drives the tool loop. Its streaming response is relayed to the browser over Server-Sent Events, alongside tool activity and final chart artifacts.
 - Documents and Reports are separate React and Vite applications behind one gateway. Docker Compose runs the local stack.
 - Reports list upcoming expiry dates. By default, documents remain available for seven days after processing finishes. A newly generated summary restarts the timer.
