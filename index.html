@@ -53,11 +53,14 @@
             </div>
           </div>
           <div class="description">
-            <p class="lead">Read, summarise and explore PDFs through a document workspace or a conversation with Ask AI.</p>
+            <p class="lead">Turn a PDF library into a conversation: compare documents, extract facts and explore your work with Ask AI.</p>
             <p>A Go worker extracts pages locally with Poppler or uses Gemini for scanned documents. Redis tracks each job, and the browser receives live processing updates over WebSocket.</p>
-            <p>Ask AI uses Gemini function calling and six Go tools to search documents by keywords and date, review recent activity, read document content, propose summary edits, explain the application and create charts. Replies stream live over SSE, with visible tool activity and a queue for follow-up questions.</p>
+            <p>Gemini chooses from 11 tools implemented in Go to search and compare documents, extract structured data, find related files and duplicates, create charts and draft summary edits. Responses stream over SSE, with visible model and tool activity and source references for document analysis.</p>
+            <p>Work across several conversations at once. Each chat has its own stream, follow-up queue and Stop control. Saved history lets you return to earlier answers, while a floating chat button shows ongoing activity and unread replies as you move around the workspace.</p>
             <details><summary>Inside the project</summary><dl>
-              <div><dt>An assistant inside the workspace</dt><dd>A resizable drawer expands across the central workspace. Each answer includes an expandable record of tool calls and their results.</dd></div>
+              <div><dt>An assistant inside the workspace</dt><dd>A floating chat button opens a resizable drawer; AI Triage opens the expanded view. The layout and collapsible navigation remember your preferences. Each answer includes an expandable tool activity record.</dd></div>
+              <div><dt>Compare and extract</dt><dd>Compare PDF pages or saved summary versions. Extract fields into tables with page references and source quotes checked against stored text. Find related documents through Gemini and check for identical files or text overlap.</dd></div>
+              <div><dt>Conversations you can return to</dt><dd>Redis stores questions, answers and tool activity. Reopen, rename or delete conversations from history. Generation continues while you navigate within the open browser tab; closing or refreshing it interrupts active requests.</dd></div>
               <div><dt>Charts with sources</dt><dd>Create bar and line charts from application statistics or PDF values checked against extracted text. Inspect the source data and download the chart as SVG.</dd></div>
               <div><dt>Edits you control</dt><dd>The agent proposes a summary draft. Saving requires an explicit action, with revision checks to protect newer changes.</dd></div>
               <div><dt>Hexagonal architecture</dt><dd>The agent core depends on model and workspace interfaces. Gemini, Redis and HTTP live in adapters outside the core.</dd></div>
@@ -72,7 +75,7 @@
         <div><div class="section-label"><span class="rule"></span>About</div><h2 id="about-title">Engineering background</h2></div>
         <div><p>I’m a senior software engineer and team lead working across backend development, enterprise integration and applied AI. I build services in Go, Java and Python, work with PostgreSQL-backed applications and run workloads on Kubernetes.</p>
         <p>My AI work focuses on connecting language models to useful application capabilities. In an enterprise application, I built an in-app agent with several tools implemented in Go, connected to a corporate AI platform. It gives users a conversational way to work with scanned resources within their existing access permissions.</p>
-        <p>In PDF to Summary, I apply the same approach to a personal project: a Gemini-powered agent that searches documents, drafts edits and creates charts through explicit tools. Streaming responses and visible tool activity help users follow what the assistant is doing.</p>
+        <p>In PDF to Summary, I apply the same approach to document analysis: a Gemini-powered agent calls explicit Go tools to compare PDFs, extract cited data, draft edits and create charts. I also build the interaction around it: streaming responses, visible tool activity, independent conversations and persistent history.</p>
         <p>I favour hexagonal architecture, SOLID principles and clear boundaries between business logic and infrastructure. As a team lead, I combine hands-on implementation with guiding development teams and making technical decisions understandable.</p></div>
       </section>
       <section id="contact" class="about contact" aria-labelledby="contact-title">

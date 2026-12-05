@@ -10,9 +10,9 @@ Select a document in the library to open its drawer. Switch between the summary,
 
 ## Ask AI
 
-Open Ask AI from the top-right button. Its drawer can be resized or expanded across the central workspace. Replies stream as Gemini generates them, and the activity panel shows model and tool progress. You can queue follow-up questions while an answer is still in progress.
+Open Ask AI from the floating bottom-right chat button, or select AI Triage in the sidebar for the expanded view. Resize the drawer or expand it across the central workspace; the chosen layout and sidebar preference are remembered locally. Replies stream over SSE as Gemini generates them, and an expandable activity panel shows model requests and tool execution, not private reasoning.
 
-Gemini selects from six tools implemented in Go:
+Gemini selects from 11 tools implemented in Go:
 
 | Tool | Purpose |
 | --- | --- |
@@ -22,12 +22,29 @@ Gemini selects from six tools implemented in Go:
 | `propose_summary_edit` | Prepare a draft that the user explicitly chooses to save. |
 | `application_help` | Explain where to find features and how to use them. |
 | `create_chart` | Build bar or line charts from application statistics or supported PDF values. |
+| `compare_documents` | Compare PDF page windows or saved summary versions with before/after evidence. |
+| `extract_structured_data` | Extract fields into tables with literal values and source quotes checked against extracted pages. |
+| `find_related_documents` | Assess thematic relationships between document excerpts using Gemini. |
+| `find_duplicate_documents` | Detect identical originals by SHA-256 and potential similar versions through text overlap. |
+| `get_processing_status` | Inspect recorded processing state, page counters, warnings and failures. |
 
 For example, ask “Find documents about insurance uploaded this week”, “Summarise my recent work” or “Chart document uploads by day”. Description-based searches are translated into keywords; the search is lexical rather than embedding-based.
 
 Workspace chart statistics are computed by the backend. PDF chart values must reference previously read pages and pass quote and number checks against the extracted text. Charts include a data/source table and SVG download. Proposed summary changes use revision checks to avoid overwriting newer edits.
 
 This local workspace does not implement authentication or per-user access control.
+
+## Conversations and history
+
+Several chats can generate answers at once in one open browser tab. Each conversation has its own stream, draft input, Stop control and queue of follow-up questions. Selecting Documents or Reports hides the chat panel while requests continue. The floating button shows animated activity and a count of completed unread replies; history rows show activity for individual conversations.
+
+Redis persists questions, answers, source references, charts, extracted tables and tool activity. Reopen a conversation from History, or use its action menu to rename or delete it. Renaming and deletion wait until its active answer finishes. Saved history survives container restarts through the Redis volume and AOF; removing the volume removes the data.
+
+Streams, queues, unsent drafts and unread counts live in the current browser tab. Refreshing or closing it interrupts active generation; saved transcripts remain available. History is shared by this local workspace, and older transcript content is not necessarily retained in the model's bounded context.
+
+## Evidence and limits
+
+Document tools inspect bounded page and candidate windows and report their limits. Extraction checks literal values and quotes against stored text; field interpretation still depends on the model. Related-document matching evaluates excerpts with Gemini rather than using an embedding index. Duplicate detection distinguishes identical file hashes from heuristic text overlap and never deletes documents. Saved conversations can retain earlier excerpts after their source PDFs expire.
 
 ## How it works
 
