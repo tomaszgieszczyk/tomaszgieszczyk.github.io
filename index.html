@@ -6,8 +6,8 @@
   <meta name="description" content="Engineering portfolio by T.G. Backend services, enterprise AI integration and a PDF workspace with a Gemini-powered assistant.">
   <meta name="theme-color" content="#f5f5f0">
   <title>T.G. · Software Engineer</title>
-  <link rel="stylesheet" href="./portfolio.css?v=ai-contact">
-  <script src="./portfolio.js" defer></script>
+  <link rel="stylesheet" href="./portfolio.css?v=screenshots-3">
+  <script src="./portfolio.js?v=screenshots-3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -24,6 +24,17 @@
           <p class="intro-text">I build backend services and integrate AI into the applications people use every day. My work spans Go, Java, Python and cloud infrastructure.</p>
           <a class="cta" href="#work">Explore my work</a>
         </div>
+
+      </section>
+      <section id="work" class="work" aria-labelledby="work-title">
+        <div class="section-label"><span class="rule"></span>Selected work</div>
+        <div class="project-grid">
+          <div><h2 id="work-title">PDF to Summary</h2><div class="gallery-thumbnails" role="group" aria-label="Project screenshots"><button type="button" data-screenshot="ai" aria-haspopup="dialog"><img src="./assets/screenshots/ask-ai-chart.png" alt="" width="1920" height="1080" loading="lazy"><span>Ask AI &amp; charts</span></button><button type="button" data-screenshot="document" aria-haspopup="dialog"><img src="./assets/screenshots/document-summary.png" alt="" width="1920" height="1080" loading="lazy"><span>Summaries</span></button><button type="button" data-screenshot="skills" aria-haspopup="dialog"><img src="./assets/screenshots/ai-skills.png" alt="" width="1920" height="1080" loading="lazy"><span>AI skills</span></button></div><p class="category">Document workspace with an in-app AI agent</p>
+            <ul class="tech" aria-label="Technologies"><li>Go</li><li>Gemini</li><li>Redis</li><li>React</li><li>SSE</li><li>Docker Compose</li></ul>
+            <div class="project-links">
+              <a class="text-link" href="https://github.com/tomaszgieszczyk/pdf-to-summary/blob/main/README.md" target="_blank" rel="noopener" aria-label="View the PDF to Summary README (opens in a new tab)">View project details</a>
+              <a class="text-link" href="https://github.com/tomaszgieszczyk/pdf-to-summary" target="_blank" rel="noopener" aria-label="View the PDF to Summary repository on GitHub (opens in a new tab)">View on GitHub</a>
+            </div>
         <figure class="project-preview" aria-label="Interactive PDF to Summary example">
           <div class="preview-bar"><span class="stack-symbol" aria-hidden="true">▱</span><a href="https://github.com/tomaszgieszczyk/pdf-to-summary" target="_blank" rel="noopener" aria-label="PDF to Summary repository (opens in a new tab)">pdf-to-summary</a><span class="filetype">PDF / MD</span></div>
           <div class="paper-stage">
@@ -41,16 +52,6 @@
             <button type="button" data-view="summary" aria-pressed="true">Summary</button>
           </div></figcaption>
         </figure>
-      </section>
-      <section id="work" class="work" aria-labelledby="work-title">
-        <div class="section-label"><span class="rule"></span>Selected work</div>
-        <div class="project-grid">
-          <div><h2 id="work-title">PDF to Summary</h2><p class="category">Document workspace with an in-app AI agent</p>
-            <ul class="tech" aria-label="Technologies"><li>Go</li><li>Gemini</li><li>Redis</li><li>React</li><li>SSE</li><li>Docker Compose</li></ul>
-            <div class="project-links">
-              <a class="text-link" href="https://github.com/tomaszgieszczyk/pdf-to-summary/blob/main/README.md" target="_blank" rel="noopener" aria-label="View the PDF to Summary README (opens in a new tab)">View project details</a>
-              <a class="text-link" href="https://github.com/tomaszgieszczyk/pdf-to-summary" target="_blank" rel="noopener" aria-label="View the PDF to Summary repository on GitHub (opens in a new tab)">View on GitHub</a>
-            </div>
           </div>
           <div class="description">
             <p class="lead">Turn a PDF library into a conversation: compare documents, extract facts and explore your work with Ask AI.</p>
@@ -87,5 +88,10 @@
     </main>
     <footer><span>T.G.</span></footer>
   </div>
-</body>
+<dialog id="screenshot-dialog" aria-labelledby="gallery-title">
+<div class="lightbox-header"><h2 id="gallery-title">PDF to Summary</h2><button type="button" id="gallery-close" aria-label="Close gallery">&#215;</button></div>
+<figure><img id="screenshot-image" alt="" width="1920" height="1080"><figcaption id="screenshot-caption" aria-live="polite"></figcaption></figure>
+<div class="lightbox-footer"><button type="button" id="gallery-previous" aria-label="Previous screenshot">&#8592;</button><span id="gallery-position" aria-live="polite"></span><button type="button" id="gallery-next" aria-label="Next screenshot">&#8594;</button></div>
+<p class="gallery-note">Real application screens. The report and chart use fictional demonstration data.</p>
+</dialog></body>
 </html>
