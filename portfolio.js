@@ -37,25 +37,37 @@ gallery.addEventListener("keydown", event => {
   showScreenshot(screenshotIndex + (event.key === "ArrowLeft" ? -1 : 1));
 });
 
-const sampleBody = document.getElementById("sample-body");
-const sampleKind = document.getElementById("sample-kind");
-const summary = sampleBody.cloneNode(true);
-const sourceText = [
-  "The release candidate is ready for staging. Before deploying to production, the team still needs to test a document upload in staging.",
-  "The final check is to regenerate a summary and confirm that its expiry date moves forward in the report."
-];
-for (const button of document.querySelectorAll("[data-view]")) {
-  button.addEventListener("click", () => {
-    const isSummary = button.dataset.view === "summary";
-    sampleKind.textContent = isSummary ? "Generated summary" : "Source document";
-    const content = isSummary ? [...summary.cloneNode(true).childNodes] : sourceText.map(text => {
-      const paragraph = document.createElement("p");
-      paragraph.textContent = text;
-      return paragraph;
-    });
-    sampleBody.replaceChildren(...content);
-    for (const item of document.querySelectorAll("[data-view]")) {
-      item.setAttribute("aria-pressed", String(item === button));
-    }
+// Each project-slide contains its own screenshot, description and detail link.
+const showcase = document.querySelector(".project-showcase");
+const projectSlides = [...showcase.querySelectorAll(".project-slide")];
+const projectControls = showcase.querySelector(".showcase-controls");
+let projectIndex = 0;
+function showProject(index) {
+  projectIndex = (index + projectSlides.length) % projectSlides.length;
+  projectSlides.forEach((slide, position) => { slide.hidden = position !== projectIndex; });
+  document.getElementById("project-position").textContent = `${String(projectIndex + 1).padStart(2, "0")} / ${String(projectSlides.length).padStart(2, "0")}`;
+}
+showProject(0);
+if (projectSlides.length > 1) {
+  projectControls.hidden = false;
+  for (const button of projectControls.querySelectorAll("[data-project-step]")) {
+    button.addEventListener("click", () => showProject(projectIndex + Number(button.dataset.projectStep)));
+  }
+  showcase.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    showProject(projectIndex + (event.key === "ArrowLeft" ? -1 : 1));
   });
+  let touchStart = null;
+  showcase.addEventListener("touchstart", event => {
+    touchStart = event.touches.length === 1 ? {x:event.touches[0].clientX, y:event.touches[0].clientY} : null;
+  }, {passive:true});
+  showcase.addEventListener("touchcancel", () => { touchStart = null; });
+  showcase.addEventListener("touchend", event => {
+    if (!touchStart) return;
+    const deltaX = event.changedTouches[0].clientX - touchStart.x;
+    const deltaY = event.changedTouches[0].clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) showProject(projectIndex + (deltaX < 0 ? 1 : -1));
+  }, {passive:true});
 }
