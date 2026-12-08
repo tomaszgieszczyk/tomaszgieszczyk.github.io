@@ -122,3 +122,65 @@ footer {justify-content:space-between;padding:1.15rem 0 1.6rem;border-top:1px so
  .showcase-stage {padding:1rem}
  .showcase-copy,.showcase-action {padding-inline:1rem}
 }
+/* Shared language controls and Freight Exchange case study. */
+.language-switch {display:flex;align-items:center;gap:.15rem;border:1px solid var(--line);border-radius:2rem;padding:.2rem;font-size:.8rem;white-space:nowrap}
+.language-switch>span {padding:0 .35rem;font-size:1.2rem}
+.language-switch button {border:0;border-radius:1rem;background:transparent;color:var(--quiet);padding:.35rem .5rem;cursor:pointer;font-size:.8rem;font-weight:650}
+.language-switch button[aria-pressed=true] {background:var(--ink);color:#fff}
+.showcase-stage {display:block}
+.project-number {display:block;font: .75rem Consolas,monospace;letter-spacing:.08em;color:var(--quiet);margin-bottom:1rem}
+.private-badge {display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;color:#35503c;background:#e6eddf;border:1px solid #cbd9c1;padding:.35rem .7rem;border-radius:2rem}
+.feature-links {display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:1.5rem}
+.feature-links a {display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);border-radius:.5rem;padding:.85rem;text-decoration:none;font-size:.88rem;background:#fff8}
+.feature-links a>span:first-child {font-size:1.5rem;color:var(--blue)}
+.feature-links a>span:last-child {margin-left:auto}
+.feature-links a:hover {background:#e8efdf;border-color:#94ab85}
+.back-link {display:inline-block;margin-bottom:2.5rem;text-decoration:none;font-size:.9rem}
+.case-hero {padding:2rem 0 2.5rem}
+.case-product {margin-top:1.4rem;font-size:1.05rem;color:#497184;font-weight:600}
+.case-hero h1 {font-size:clamp(2.8rem,5.4vw,5.6rem);max-width:16ch;margin:1rem 0 1.5rem;line-height:1.04}
+.case-hero h1>span {color:var(--ink)}
+.case-intro {max-width:70ch;font-size:1.15rem;color:var(--quiet)}
+.hero-actions {display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:1.5rem}
+.hero-actions .cta {margin:0}
+.case-facts {display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.case-facts div {display:flex;flex-direction:column;gap:.35rem;font-size:.88rem}
+.case-facts div>span {color:var(--quiet);font-size:.77rem;text-transform:uppercase;letter-spacing:.04em}
+.case-facts strong {font-weight:550}
+.case-screen {min-width:0}
+.screen-button {display:block;border:1px solid var(--line);padding:.6rem;border-radius:.85rem;background:#e7ede5;width:100%;cursor:zoom-in;box-shadow:0 12px 35px -28px #173a42}
+.screen-button img {display:block;width:100%;height:auto;border-radius:.35rem}
+.case-screen figcaption {padding:.7rem .2rem;color:var(--quiet);font-size:.78rem;line-height:1.45}
+.case-problem {padding:4rem 0 3rem}
+.case-problem h2,.engineering h2 {font-size:clamp(2rem,3.8vw,3.4rem);font-weight:550;line-height:1.13;letter-spacing:-.04em;max-width:23ch;margin-bottom:1.3rem}
+.case-problem>p {max-width:76ch;color:var(--quiet);font-size:1.05rem}
+.workflow {display:grid;grid-template-columns:repeat(4,1fr);gap:1px;padding:0;list-style:none;background:var(--line);border:1px solid var(--line);border-radius:.75rem;overflow:hidden;margin:2.1rem 0 0}
+.workflow li {padding:1.3rem;background:var(--paper)}
+.step-number {color:#4b6c65;font: .85rem Consolas,monospace}
+.workflow h3 {margin:.8rem 0 .4rem;font-size:1rem}
+.workflow p {color:var(--quiet);font-size:.85rem;line-height:1.5}
+.case-nav {display:flex;flex-wrap:wrap;gap:.7rem;padding:1.2rem 0;border-block:1px solid var(--line)}
+.case-nav a {font-size:.8rem;border:1px solid var(--line);border-radius:2rem;padding:.4rem .8rem;text-decoration:none}
+.case-nav a:hover {background:var(--lime)}
+.case-feature {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(2rem,4vw,4rem);padding:4rem 0;border-bottom:1px solid var(--line);scroll-margin-top:6rem}
+.case-feature.reverse {grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.case-feature.reverse .case-copy {order:2}
+.case-copy h2 {font-size:clamp(1.8rem,3vw,2.7rem);font-weight:550;letter-spacing:-.04em;line-height:1.15;margin:1rem 0 1.3rem}
+.case-copy p {color:var(--quiet)}
+.case-copy .feature-detail {font-size:.88rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.scenario-card {background:#193b4a;color:#ecf3eb;border-radius:1rem;padding:2rem 2.5rem;max-width:30rem;width:100%;justify-self:center}
+.scenario-symbol {font-size:3rem;color:var(--lime)}
+.scenario-card h3 {font-weight:500;font-size:1.6rem;margin:.5rem 0 1.5rem}
+.scenario-line {border-top:1px solid #ffffff30;padding:1rem 0;display:flex;gap:1rem}
+.scenario-line>span:first-child {color:var(--lime);font-family:Consolas,monospace}
+.engineering {padding:4rem 0;scroll-margin-top:6rem}
+.engineering h2 {margin-top:1rem}
+.engineering-grid {display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2rem 0}
+.engineering-grid article {padding:1.5rem;border:1px solid var(--line);border-radius:.75rem;background:#fff7}
+.engineering-grid article>span {font-size:1.8rem;color:var(--blue)}
+.engineering-grid h3 {font-size:1.1rem;margin:.5rem 0}
+.engineering-grid p {color:var(--quiet);font-size:.93rem}
+.project-note {padding:1.5rem;background:#e6eddf;border-radius:.7rem;margin-bottom:3rem;color:#35503c;font-size:.93rem}
+@media(max-width:1000px){ header {flex-wrap:wrap;padding:.8rem 0} header nav {gap:1rem} .case-feature,.case-feature.reverse {grid-template-columns:1fr;gap:1.6rem}.case-feature.reverse .case-copy {order:0}.case-copy {max-width:75ch} }
+@media(max-width:760px){.case-facts {grid-template-columns:1fr;gap:1rem}.workflow {grid-template-columns:1fr 1fr}.engineering-grid {grid-template-columns:1fr}.case-hero h1 {max-width:19ch}.case-feature {padding:2.5rem 0}.case-hero {padding-top:1rem}.case-problem {padding-top:2rem}.case-nav {gap:.4rem}}
+@media(max-width:520px){header {gap:.6rem} header nav {width:100%;justify-content:space-between;gap:.5rem;font-size:.8rem}.identity>span:last-child {display:inline}.github {padding:.25rem .55rem}.feature-links {grid-template-columns:1fr}.workflow {grid-template-columns:1fr 1fr}.workflow li {padding:1rem}.language-switch>span {display:none}.language-switch button {padding:.25rem .4rem}.case-facts {margin-top:2rem}.case-hero h1 {font-size:2.7rem} :root {--header-height:7.5rem}}
