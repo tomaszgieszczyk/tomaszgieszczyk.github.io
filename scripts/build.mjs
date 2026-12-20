@@ -23,7 +23,7 @@ const head=(r,page)=>`<!doctype html>
 <title data-i18n="${page}Title">${esc(copy[page+"Title"][0])}</title>
 <link rel="stylesheet" href="${r}portfolio.css?v=appsec-2">
 <script defer src="${r}pdf-content.js?v=appsec-2"></script>
-<script defer src="${r}site-content.js?v=appsec-2"></script>
+<script defer src="${r}site-content.js?v=appsec-3"></script>
 <script defer src="${r}portfolio.js?v=appsec-2"></script>
 </head><body data-root="${r}" id="top">
 <a class="skip" href="#main">${t("skip")}</a><div class="wrap">
